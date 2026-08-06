@@ -1,0 +1,4 @@
+numpy>=1.24
+PyYAML>=6.0
+# optional, for the PyTorch adapter: torch>=2.0
+# dev: pytest>=8, ruff>=0.6

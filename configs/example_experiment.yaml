@@ -1,0 +1,34 @@
+# Example experiment — replicate the dissertation's perturbation battery on the
+# built-in synthetic dataset. Run:
+#   videorobust evaluate --config configs/example_experiment.yaml
+
+seed: 0
+
+model:
+  type: template          # built-in deterministic model (swap via the library API)
+  n_classes: 3
+  temperature: 0.5
+
+dataset:
+  type: synthetic
+  n_classes: 3
+  n_per_class: 4
+
+perturbations:
+  - name: gaussian_blur
+    intensities: [1.0, 2.0, 4.0, 8.0]
+  - name: occlusion
+    intensities: [0.15, 0.25, 0.35]
+  - name: frame_dropout
+    intensities: [0.2, 0.4, 0.6, 0.8]
+  - name: frame_shuffle
+    intensities: [4, 8]
+  - name: saliency_blur       # localised, Grad-CAM-style targeting
+    intensities: [4.0]
+  - name: random_blur         # paired random baseline
+    intensities: [4.0]
+  - name: saliency_occlusion
+  - name: random_occlusion
+
+output:
+  dir: videorobust_results
